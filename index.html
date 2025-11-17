@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enter Code</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      font-family: 'UnifrakturCook', cursive;
+      background: #d9d9d9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: #222;
+    }
+    h1 { font-size: 5rem; margin-bottom: 2rem; color: #111; }
+    .heart { width: 300px; height: 300px; background: transparent;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; animation: float 3s ease-in-out infinite; }
+    .emoji-heart { position: absolute; font-size: 1.5rem; animation: twinkle 1s infinite ease-in-out; }
+    @keyframes twinkle {0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(1.2);}}
+    @keyframes float {0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+    input[type="text"] { padding:10px;font-size:1.2rem;margin-top:2rem;border-radius:5px;
+      border:1px solid #aaa;font-family:monospace; }
+    button { margin-top:1rem;padding:10px 20px;font-size:1rem;cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>E & A</h1>
+  <div class="heart" id="emojiHeart"></div>
+  <input type="text" id="inviteCode" placeholder="Enter your invite code" />
+  <button onclick="checkCode()">Submit</button>
+
+  <script>
+    const inviteCodes = {
+      "WED123": { wedding: true, afterparty: false },
+      "PARTY99": { wedding: false, afterparty: true },
+      "BOTH42": { wedding: true, afterparty: true }
+    };
+    function checkCode() {
+      const code = document.getElementById('inviteCode').value.trim().toUpperCase();
+      const access = inviteCodes[code];
+      if (!access) { alert('Invalid code.'); return; }
+      localStorage.setItem('access', JSON.stringify(access));
+      if (access.wedding && !access.afterparty) window.location.href='wedding.html';
+      else if (!access.wedding && access.afterparty) window.location.href='afterparty.html';
+      else window.location.href='wedding.html';
+    }
+    const emojiHeart = document.getElementById('emojiHeart');
+    const emojis=["💾","📟","📠","🖱️","📺","🧃","📼","🧸","🪩","📀"];
+    for (let i=0;i<20;i++){
+      const span=document.createElement('span');
+      span.className='emoji-heart';
+      span.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+      span.style.top=`${50+40*Math.sin(i)}%`;
+      span.style.left=`${50+40*Math.cos(i)}%`;
+      emojiHeart.appendChild(span);
+    }
+  </script>
+</body>
+</html>

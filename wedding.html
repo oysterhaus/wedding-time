@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Info</title>
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0;padding:40px;font-family:'UnifrakturCook',cursive;background:#eee;text-align:center;color:#222; }
+    h1 { font-size:4rem;margin-bottom:0.3em; }
+    .subtitle { font-size:1.3rem;margin-bottom:1.5em; }
+    .photo { width:90%;max-width:600px;margin:0 auto 2em;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.2); }
+    .section { margin:2em auto;max-width:600px;text-align:left;font-family:serif; }
+    .section h2 { font-size:1.6rem;margin-bottom:0.5em;border-bottom:1px solid #aaa;padding-bottom:0.3em; }
+    p { font-size:1.1rem;line-height:1.6; }
+    .rsvp-link { display:inline-block;margin-top:2em;padding:12px 20px;background:#222;color:#fff;
+      text-decoration:none;border-radius:6px;font-size:1.1rem; }
+    audio { margin-top:40px; }
+    #afterpartyLink { display:none;margin-top:2rem;font-size:1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>Emily & Andy</h1>
+  <div class="subtitle">May 24, 2026<br>The Sanctuary, Roosevelt Island</div>
+  <img class="photo" src="https://placehold.co/600x400"/>
+  <div class="section"><h2>Itinerary</h2><p>Details to be added.</p></div>
+  <div class="section"><h2>Dress</h2><p>Details to be added.</p></div>
+  <div class="section"><h2>Directions</h2><p>Details to be added.</p></div>
+  <a class="rsvp-link" href="#">RSVP</a>
+  <div id="afterpartyLink"><a href="afterparty.html">✨ Continue to the Afterparty ✨</a></div>
+  <audio controls><source src="https://example.com/wedding.mp3" type="audio/mpeg"></audio>
+
+  <script>
+    const access=JSON.parse(localStorage.getItem('access')||'{}');
+    if(access.afterparty){ document.getElementById('afterpartyLink').style.display='block'; }
+  </script>
+</body>
+</html>
